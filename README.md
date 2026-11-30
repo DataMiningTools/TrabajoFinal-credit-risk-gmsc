@@ -49,7 +49,7 @@ Las carpetas models, src y reports están vacías por ahora; las vamos a usar en
 
 ## Cómo ejecutarlo
 
-Se necesita Python 3.10 o superior.
+Se necesita Python 3.12.
 
 1. Crear y activar un entorno virtual.
 
@@ -73,7 +73,7 @@ Se necesita Python 3.10 o superior.
 
 4. Abrir Jupyter y ejecutar el notebook completo (Restart & Run All):
    ```bash
-   jupyter notebook
+   python -m jupyter lab
    ```
    El notebook está en notebooks/TP1_credit_risk_gmsc.ipynb. La ruta de los datos es relativa a esa carpeta, así que hay que abrirlo desde ahí.
 
@@ -95,9 +95,9 @@ Comparación en validation:
 |---|---|---|---|---|---|
 | Baseline (siempre "sin mora") | 0.500 | 0.067 | 0.000 | 0.000 | 0.000 |
 | Regresión logística | 0.798 | 0.323 | 0.652 | 0.176 | 0.278 |
-| Random Forest | 0.869 | 0.399 | 0.775 | 0.217 | 0.339 |
+| Random Forest | 0.868 | 0.398 | 0.791 | 0.211 | 0.333 |
 
-Random Forest en test: ROC-AUC 0.869, average precision 0.397, recall 0.779 y precision 0.220. Los resultados son casi iguales a los de validation.
+Random Forest en test: ROC-AUC 0.869, average precision 0.397, recall 0.798 y precision 0.213. Los resultados son cercanos a los de validation.
 
 El modelo detecta cerca de ocho de cada diez casos de mora grave, pero tiene muchos falsos positivos: de cada cinco clientes que marca como riesgo, solo uno tuvo mora grave. Parte de esto se debe a usar class_weight balanceado con el umbral de 0.5, que favorece al recall.
 
