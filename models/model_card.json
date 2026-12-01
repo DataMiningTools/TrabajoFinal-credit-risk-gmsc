@@ -36,7 +36,7 @@
   "umbrales": {
     "cobertura": {
       "umbral": 0.09689,
-      "nombre": "Cobertura: detectar al menos 70% de las moras",
+      "nombre": "Cobertura: meta académica de 70% en validation",
       "metricas_validation": {
         "umbral": 0.0969,
         "recall": 0.7001,
@@ -51,7 +51,7 @@
     },
     "capacidad": {
       "umbral": 0.17133,
-      "nombre": "Capacidad: revisar al 10% de clientes con más riesgo",
+      "nombre": "Referencia: 10% superior en validation",
       "metricas_validation": {
         "umbral": 0.1713,
         "recall": 0.5519,
@@ -66,7 +66,7 @@
     },
     "costo": {
       "umbral": 0.15047,
-      "nombre": "Costo: dejar pasar una mora cuesta 5 veces revisar a un cliente",
+      "nombre": "Costo ilustrativo: supuesto 5 a 1",
       "metricas_validation": {
         "umbral": 0.1505,
         "recall": 0.5891,
@@ -85,5 +85,5 @@
     "avg_precision": 0.4165,
     "brier": 0.0486
   },
-  "nota": "Umbrales elegidos con validation. El test se evalúa una sola vez en notebooks/03."
+  "nota": "Umbrales elegidos con validation. El modelo final se evalúa en notebooks/03; el mismo test ya se examinó durante el TP."
 }

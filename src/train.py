@@ -5,7 +5,7 @@ Lee los hiperparámetros elegidos en el notebook 02 (models/best_params.json), a
 calcula los umbrales de cada escenario con VALIDATION y guarda:
   - models/credit_risk_pipeline.joblib   (limpieza + imputación + modelo)
   - models/model_card.json               (parámetros, umbrales, métricas en validation)
-No toca el conjunto de test: se evalúa una sola vez en el notebook 03.
+No entrena ni elige umbrales con test. El modelo final se evalúa en el notebook 03; ese mismo conjunto ya se examinó durante el TP.
 """
 import json
 from datetime import datetime
@@ -44,7 +44,7 @@ def main():
                          "metricas_validation": {m: round(float(v), 4) for m, v in threshold_metrics(y_val, p_val, t).items()}}
                      for k, t in thresholds.items()},
         "metricas_validation": {k: round(float(v), 4) for k, v in ranking_metrics(y_val, p_val).items()},
-        "nota": "Umbrales elegidos con validation. El test se evalúa una sola vez en notebooks/03.",
+        "nota": "Umbrales elegidos con validation. El modelo final se evalúa en notebooks/03; el mismo test ya se examinó durante el TP.",
     }
     MODELS_DIR.mkdir(exist_ok=True)
     joblib.dump(pipe, PIPELINE_PATH, compress=3)

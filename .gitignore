@@ -224,6 +224,8 @@ mlruns/
 mlflow.db
 .streamlit/secrets.toml
 
-# Datos de Kaggle: no se redistribuyen (reglas de la competencia)
+# Datos originales y particiones locales: se descargan o reconstruyen en cada entorno.
 data/raw/*
 !data/raw/.gitkeep
+data/processed/*.csv
+data/processed/manifest.local-backup.json

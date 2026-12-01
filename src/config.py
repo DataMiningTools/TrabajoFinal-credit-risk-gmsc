@@ -46,19 +46,19 @@ PREP_FINAL = dict(late_codes="flag_nan", income_flag=False, debt_ratio_no_income
 # Escenarios de umbral. El dataset NO trae costos reales: son supuestos explícitos.
 SCENARIOS = {
     "cobertura": {
-        "nombre": "Cobertura: detectar al menos 70% de las moras",
+        "nombre": "Cobertura: meta académica de 70% en validation",
         "tipo": "recall_min", "valor": 0.70,
-        "descripcion": "Criterio de utilidad definido en el TP1 (recall >= 0.70) con la mayor precision posible.",
+        "descripcion": "Meta definida en el TP1, no derivada de costos reales. En test el recall observado fue 0.699.",
     },
     "capacidad": {
-        "nombre": "Capacidad: revisar al 10% de clientes con más riesgo",
+        "nombre": "Referencia: 10% superior en validation",
         "tipo": "top_k", "valor": 0.10,
-        "descripcion": "Para un equipo que solo puede revisar 1 de cada 10 clientes.",
+        "descripcion": "Primer decil del ranking para medir concentración y lift; no es una capacidad operativa. En la app el cupo se introduce para cada lote.",
     },
     "costo": {
-        "nombre": "Costo: dejar pasar una mora cuesta 5 veces revisar a un cliente",
+        "nombre": "Costo ilustrativo: supuesto 5 a 1",
         "tipo": "costo", "valor": 5.0,
-        "descripcion": "Supuesto ilustrativo (costo FN = 5 x costo FP); minimiza el costo total esperado.",
+        "descripcion": "Supuesto ilustrativo sin costos observados; se conserva para analizar sensibilidad, no como política de uso.",
     },
 }
 DEFAULT_SCENARIO = "cobertura"

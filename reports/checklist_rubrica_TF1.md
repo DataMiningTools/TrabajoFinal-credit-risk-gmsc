@@ -15,7 +15,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` listo. Se actualiza a medida 
 
 ## Otros puntos que pide el enunciado (no tienen puntaje propio, pero se revisan)
 
-- [x] Técnica adicional de la 2.ª mitad del curso, solo si se justifica (o justificar por qué no)
+- [x] Técnica adicional de la 2.ª mitad del curso: KMeans para estudiar perfiles y errores en el grupo sin atrasos (notebook 03, sección 3.1)
 - [x] Diagrama de arquitectura (usuario → app → preprocesamiento → modelo → resultado)
 - [x] Conclusiones: qué se puede y qué no se puede concluir, riesgos fuera de contexto, trabajo futuro
 - [x] Declaración breve del uso de IA generativa
@@ -24,5 +24,5 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` listo. Se actualiza a medida 
 
 ## Decisiones abiertas
 
-- Umbral / escenario por defecto en la app: depende del caso de uso (capacidad de revisión, costo de FP vs FN). El dataset no trae costos. Hoy: cobertura.
+- Regla de revisión de la app: en un cliente se muestra el corte ajustado para la meta académica de cobertura del TP; en un lote se pide un cupo explícito y se priorizan exactamente esos expedientes. El dataset no informa capacidad ni costos reales; el 10% del análisis corresponde al primer decil del ranking.
 - Cifras del TP1: corregidas en el README y en `reports/evolucion_TP1_TF1.md` (0.775/0.779 en el notebook del TP1; 0.789/0.799 al reconstruirlo).
