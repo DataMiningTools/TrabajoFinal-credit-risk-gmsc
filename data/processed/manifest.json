@@ -1,0 +1,18 @@
+{
+  "generado": "2026-11-30T23:24:28",
+  "random_state": 42,
+  "split": {
+    "train": {
+      "filas": 105000,
+      "tasa_mora": 0.06684
+    },
+    "validation": {
+      "filas": 22500,
+      "tasa_mora": 0.06684
+    },
+    "test": {
+      "filas": 22500,
+      "tasa_mora": 0.06684
+    }
+  }
+}

@@ -1,0 +1,14 @@
+fase,Modelo,roc_auc_mean,avg_precision_mean,brier_mean
+comparación CV (train),Baseline (clase mayoritaria),0.5,0.0668,0.0668
+comparación CV (train),TP1 reproducido: LogReg balanced,0.7899,0.3069,0.1803
+comparación CV (train),TP1 reproducido: RF balanced (depth 8),0.8594,0.387,0.1445
+comparación CV (train),LogReg sin peso (prep final + log1p),0.8521,0.3811,0.0504
+comparación CV (train),LogReg balanced (prep final + log1p),0.8542,0.3826,0.1459
+comparación CV (train),RF sin peso (depth 8),0.8595,0.3889,0.0496
+comparación CV (train),RF balanced (depth 8),0.8589,0.3842,0.1457
+comparación CV (train),"HistGradientBoosting (sklearn, defecto)",0.8603,0.3879,0.0494
+comparación CV (train),LightGBM (defecto razonable),0.8601,0.3871,0.0495
+validation,LogReg (tuneada),0.864,0.4001,0.1453
+validation,RF (tuneado),0.8707,0.4078,0.0488
+validation,LightGBM (tuneado),0.8716,0.4165,0.0486
+validation,TP1: RF balanced (depth 8),0.8685,0.4,0.1438

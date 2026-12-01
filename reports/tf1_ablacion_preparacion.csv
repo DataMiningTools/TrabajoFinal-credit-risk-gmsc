@@ -1,0 +1,9 @@
+Variante,LR escalada AUC,LR escalada AP,LR escalada + log1p AUC,LR escalada + log1p AP,LightGBM AUC,LightGBM AP
+S0  TP1 (96/98 y outliers tal cual),0.6948,0.232,0.8321,0.3448,0.8605,0.391
+S1  + recodificar 96/98 y marcar,0.8115,0.3476,0.8338,0.3589,0.8607,0.3904
+S2  + recortar en p99 (calculado con train),0.8487,0.3732,0.8521,0.3811,0.8601,0.3871
+X1  S2 + indicador de ingreso faltante,0.8485,0.3737,0.8524,0.3812,0.8604,0.3893
+X2  S2 + DebtRatio = faltante si no hay ingreso,0.8482,0.3734,0.8521,0.3812,0.8594,0.387
+X3  S2 + total de atrasos,0.8487,0.3732,0.8547,0.3791,0.8605,0.3894
+X4  S1 + recorte en p95,0.8492,0.3722,0.852,0.3804,0.86,0.3894
+X5  S1 + recorte en p99.9,0.8116,0.3476,0.836,0.3595,0.8607,0.3904

@@ -1,0 +1,5 @@
+Modelo,roc_auc,avg_precision,brier
+LogReg (tuneada),0.864,0.4001,0.1453
+RF (tuneado),0.8707,0.4078,0.0488
+LightGBM (tuneado),0.8716,0.4165,0.0486
+TP1: RF balanced (depth 8),0.8685,0.4,0.1438

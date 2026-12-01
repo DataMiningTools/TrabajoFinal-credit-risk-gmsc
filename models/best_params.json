@@ -1,0 +1,14 @@
+{
+  "model": "lgbm",
+  "params": {
+    "n_estimators": 600,
+    "learning_rate": 0.014206023352758704,
+    "num_leaves": 18,
+    "min_child_samples": 21,
+    "subsample": 0.6018723102010445,
+    "colsample_bytree": 0.6163724494605993,
+    "reg_lambda": 0.2787846302100048
+  },
+  "cv_ap": 0.39752577600906114,
+  "criterio": "AP en CV (train) y confirmación en validation"
+}

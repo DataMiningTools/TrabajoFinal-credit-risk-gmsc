@@ -1,0 +1,89 @@
+{
+  "creado": "2026-11-30T23:24:33",
+  "modelo": "lgbm",
+  "parametros": {
+    "n_estimators": 600,
+    "learning_rate": 0.014206023352758704,
+    "num_leaves": 18,
+    "min_child_samples": 21,
+    "subsample": 0.6018723102010445,
+    "colsample_bytree": 0.6163724494605993,
+    "reg_lambda": 0.2787846302100048
+  },
+  "preparacion": {
+    "late_codes": "flag_nan",
+    "income_flag": false,
+    "debt_ratio_no_income": "keep",
+    "clip_quantile": 0.99,
+    "total_late": false,
+    "log1p": false
+  },
+  "random_state": 42,
+  "sklearn": "1.9.1",
+  "columnas_entrada": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "age",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents"
+  ],
+  "objetivo": "SeriousDlqin2yrs",
+  "umbrales": {
+    "cobertura": {
+      "umbral": 0.09689,
+      "nombre": "Cobertura: detectar al menos 70% de las moras",
+      "metricas_validation": {
+        "umbral": 0.0969,
+        "recall": 0.7001,
+        "precision": 0.2709,
+        "f1": 0.3907,
+        "marcados_%": 17.2756,
+        "TP": 1053.0,
+        "FP": 2834.0,
+        "FN": 451.0,
+        "TN": 18162.0
+      }
+    },
+    "capacidad": {
+      "umbral": 0.17133,
+      "nombre": "Capacidad: revisar al 10% de clientes con más riesgo",
+      "metricas_validation": {
+        "umbral": 0.1713,
+        "recall": 0.5519,
+        "precision": 0.3689,
+        "f1": 0.4422,
+        "marcados_%": 10.0,
+        "TP": 830.0,
+        "FP": 1420.0,
+        "FN": 674.0,
+        "TN": 19576.0
+      }
+    },
+    "costo": {
+      "umbral": 0.15047,
+      "nombre": "Costo: dejar pasar una mora cuesta 5 veces revisar a un cliente",
+      "metricas_validation": {
+        "umbral": 0.1505,
+        "recall": 0.5891,
+        "precision": 0.3516,
+        "f1": 0.4404,
+        "marcados_%": 11.2,
+        "TP": 886.0,
+        "FP": 1634.0,
+        "FN": 618.0,
+        "TN": 19362.0
+      }
+    }
+  },
+  "metricas_validation": {
+    "roc_auc": 0.8716,
+    "avg_precision": 0.4165,
+    "brier": 0.0486
+  },
+  "nota": "Umbrales elegidos con validation. El test se evalúa una sola vez en notebooks/03."
+}
