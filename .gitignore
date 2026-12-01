@@ -222,3 +222,8 @@ __marimo__/
 # --- TF1 ---
 mlruns/
 mlflow.db
+.streamlit/secrets.toml
+
+# Datos de Kaggle: no se redistribuyen (reglas de la competencia)
+data/raw/*
+!data/raw/.gitkeep
