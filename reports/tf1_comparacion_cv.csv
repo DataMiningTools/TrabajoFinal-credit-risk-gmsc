@@ -1,0 +1,10 @@
+Modelo,roc_auc_mean,roc_auc_std,avg_precision_mean,avg_precision_std,brier_mean,seg_cv
+Baseline (clase mayoritaria),0.5,0.0,0.0668,0.0,0.0668,0.4
+TP1 reproducido: LogReg balanced,0.7899,0.0082,0.3069,0.0087,0.1803,0.8
+TP1 reproducido: RF balanced (depth 8),0.8594,0.0057,0.387,0.0123,0.1445,15.4
+LogReg sin peso (prep final + log1p),0.8521,0.0068,0.3811,0.0123,0.0504,0.8
+LogReg balanced (prep final + log1p),0.8542,0.0068,0.3826,0.0125,0.1459,0.9
+RF sin peso (depth 8),0.8595,0.0057,0.3889,0.0116,0.0496,16.0
+RF balanced (depth 8),0.8589,0.0053,0.3842,0.0108,0.1457,15.2
+"HistGradientBoosting (sklearn, defecto)",0.8603,0.0058,0.3879,0.0128,0.0494,2.3
+LightGBM (defecto razonable),0.8601,0.0055,0.3871,0.0122,0.0495,6.3

@@ -1,0 +1,10 @@
+flowchart LR
+    U["1. Usuario<br/>(analista de riesgo)"] --> A["2. App Streamlit<br/>app/app.py"]
+    A -->|"10 variables<br/>o CSV"| C
+    subgraph P["3-4. Pipeline guardado: models/credit_risk_pipeline.joblib"]
+        direction LR
+        C["Limpieza<br/>(CreditCleaner)<br/>edad 0, códigos 96/98,<br/>recorte p99"] --> I["Imputación<br/>mediana / 0"] --> M["Modelo<br/>LightGBM"]
+    end
+    M -->|"probabilidad"| T["5. Umbral del escenario<br/>(model_card.json)"]
+    T --> O["6. Resultado<br/>prioridad de revisión<br/>+ explicación SHAP"]
+    D[("data/raw<br/>cs-training.csv")] -. "src/train.py<br/>(ajusta solo con train)" .-> P
