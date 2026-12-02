@@ -134,7 +134,7 @@ Por escenario en test (umbral elegido en validation):
 | Costo (5 a 1, supuesto) | 0.150 | 0.590 [0.566, 0.613] | 0.353 | 11.2 | 887 | 1,627 | 617 |
 | TP1 (umbral 0.5) | 0.500 | 0.799 | 0.212 | 25.2 | 1,202 | 4,461 | 302 |
 
-Lectura: el modelo ordena un poco mejor que el TP1 y, sobre todo, entrega probabilidades fieles, lo que permite elegir el umbral. El TP1 detecta más moras porque marca a muchos más clientes; al mismo recall, el modelo final tiene 6.9% menos falsos positivos (validation). En cobertura, el recall en test es 0.699: queda 0.001 por debajo de la meta nominal de 0.700; la estimación tiene incertidumbre. Detalle en `reports/conclusiones_TF1.md`.
+Lectura: el modelo ordena un poco mejor que el TP1 y obtiene un Brier menor en esta muestra; el umbral se elige según la meta de revisión. El TP1 detecta más moras porque marca a muchos más clientes; al mismo recall, el modelo final tiene 6.9% menos falsos positivos (validation). En cobertura, el recall en test es 0.699: queda 0.001 por debajo de la meta nominal de 0.700; la estimación tiene incertidumbre. Detalle en `reports/conclusiones_TF1.md`.
 
 ### Corrección de cifras del TP1
 
@@ -153,7 +153,7 @@ Lista completa y riesgos: `reports/conclusiones_TF1.md`.
 
 ## Plan de contingencia de la demo
 
-La app y el modelo corren en local y no necesitan internet. Si falla el equipo o el entorno el día de la exposición: (1) usar el video de respaldo grabado de la demo; (2) tener `streamlit run app/app.py` ya abierto y probado antes de exponer; (3) tener las capturas de la app en la presentación.
+La app y el modelo corren en local y no necesitan internet. Antes de exponer, abrir y probar `streamlit run app/app.py` y dejar `data/processed/validation.csv` listo para la carga. Si falla la demo, las diapositivas de arquitectura y priorización permiten explicar el flujo y los resultados medidos; el repositorio conserva el código y los artefactos para verificarlos después.
 
 ## Declaración de uso de IA generativa
 

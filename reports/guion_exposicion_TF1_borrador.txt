@@ -1,0 +1,52 @@
+GUION TF1. VERSIÓN DE ENSAYO
+Meta: 9 minutos y 30 segundos, incluida la demo. Límite comunicado por el profesor: 10 minutos.
+Salvador: aproximadamente 5 minutos. Joaquín: aproximadamente 4 minutos y medio.
+
+1. PROBLEMA Y DATOS. 0:00–1:05. SALVADOR
+Pantalla: pregunta del proyecto, 150 000 registros, 6.7% de mora.
+
+Queremos responder una pregunta práctica: si un equipo no puede revisar todos los casos al mismo tiempo, ¿puede revisar primero a los clientes con mayor riesgo de mora grave? Usamos Give Me Some Credit: 150 mil registros, diez variables y una etiqueta que indica mora grave en los dos años siguientes. Solo el 6.7% presenta mora, así que la exactitud por sí sola engaña. Nuestro objetivo es ordenar revisiones, no aprobar ni rechazar créditos.
+
+2. DEL PARCIAL A UN FLUJO REPRODUCIBLE. 1:05–2:20. JOAQUÍN
+Pantalla: tabla TP frente a TF con tres cambios y diagrama del pipeline.
+
+En el parcial teníamos un Random Forest y una evaluación inicial. Para el final llevamos la preparación al mismo pipeline que usa la aplicación. Conservamos la división 70/15/15 para comparar los mismos grupos. Encontramos ingreso faltante con DebtRatio anómalo y códigos 96/98 en atrasos cuyo significado no pudimos confirmar. Tratamos estos códigos como faltantes y dejamos un indicador; también controlamos valores extremos. Las medianas y los percentiles se ajustan solo con train o con cada fold de entrenamiento. Así evitamos que validation o test intervengan en la preparación.
+
+3. COMPARACIÓN Y ELECCIÓN. 2:20–3:30. JOAQUÍN
+Pantalla: comparación de modelos, con AP como métrica principal.
+
+Comparamos un baseline, regresión logística, Random Forest, HistGradientBoosting y LightGBM en los mismos cinco folds. Usamos Optuna para explorar hiperparámetros y MLflow para registrar las configuraciones. Elegimos average precision porque la mora es poco frecuente; también revisamos ROC-AUC y Brier, que evalúa la calidad de las probabilidades. LightGBM obtuvo AP 0.4165 en validation frente a 0.4078 de Random Forest. La ventaja es pequeña; nuestra conclusión no depende de afirmar que un algoritmo sea muy superior.
+
+4. RESULTADOS Y CRITERIO DE REVISIÓN. 3:30–4:45. SALVADOR
+Pantalla: AP final, baseline y TP reconstruido; corte de cobertura.
+
+En test, la AP final fue 0.414, frente a 0.067 del baseline y 0.397 del modelo del parcial reconstruido. El Brier bajó de 0.144 a 0.049: mejoraron las predicciones probabilísticas en esta muestra. La meta académica de recall 0.70 se alcanzó en validation. En test quedó en 0.699, ligeramente por debajo; se marcó al 17% de los clientes y la precisión fue 0.274. Por eso el modelo sirve para priorizar, pero una alerta no equivale a una mora segura. El cupo real de revisión no aparece en el dataset y no lo inventamos.
+
+5. QUÉ EXPLICA Y DÓNDE FALLA. 4:45–6:00. SALVADOR
+Pantalla: variables SHAP principales y tres perfiles KMeans de clientes sin atrasos. Los perfiles se describen con train y las omisiones se miden en validation.
+
+SHAP destaca utilización del crédito, atrasos y edad. Para estudiar las moras que se nos escapan, agrupamos a los clientes sin atrasos con KMeans. Aparecen tres perfiles: utilización baja, intermedia y casi nula, con edades medianas de 53, 38 y 68 años. En validation se omitieron 210, 116 y 26 moras, respectivamente. El último grupo tiene solo 26 moras, así que no generalizamos ese resultado. KMeans describe dónde falla el modelo; no cambia la predicción ni demuestra causas. La edad requiere revisión antes de cualquier uso real.
+
+6. ARQUITECTURA Y DEMO INDIVIDUAL. 6:00–7:20. SALVADOR
+Pantalla: diagrama breve y app ya abierta.
+
+Guardamos un único pipeline con limpieza, imputación y LightGBM. La app Streamlit carga ese mismo objeto; la elegimos porque un analista puede probar un caso sin escribir código. Selecciono el perfil de uso alto y atrasos. Aquí vemos el puntaje, el corte ajustado en validation para la meta del TP y las variables que influyeron. El resultado indica prioridad de revisión bajo esa regla académica, no una decisión crediticia.
+
+Acción: elegir el perfil, señalar puntaje, corte y dos barras. No explicar todas las variables.
+
+7. DEMO DE LOTE. 7:20–8:45. JOAQUÍN
+Pantalla: pestaña de lote. Tener validation.csv listo en el equipo.
+
+La app también recibe un CSV con las diez variables originales. Cargo los 22 500 clientes de validation y escribo 2250 como cupo para ilustrar el primer decil. La app ordena el lote y marca exactamente los 2250 puntajes mayores. Entre ellos hay 830 de las 1504 moras: recall 0.552 y precisión 0.369. Esto muestra concentración de casos, pero no propone revisar siempre el 10%. Una institución tendría que indicar su capacidad real. El resultado completo se puede descargar.
+
+Acción: subir validation.csv, escribir 2250 y mostrar métricas y primeras filas. No abrir el archivo completo.
+
+8. CONCLUSIÓN Y LÍMITES. 8:45–9:30. JOAQUÍN
+Pantalla: dos conclusiones, dos límites y repositorio.
+
+Concluimos que el modelo ordena mejor que el azar y que el trabajo final integra preparación, comparación, interpretación y una aplicación funcional. El repositorio permite reproducir el flujo y documenta las decisiones. No sabemos si el desempeño se mantiene en otra población o época, ni conocemos costos o capacidad real de revisión. Por eso presentamos una demo académica de priorización, no un sistema de decisión automática. Gracias.
+
+NOTAS FUERA DEL TIEMPO DE EXPOSICIÓN
+Abrir la app antes de empezar y tener validation.csv ubicado. Preparar capturas de las dos pantallas por si falla la demo.
+Guardar para preguntas: tabla TP/TF, ablación, búsqueda de hiperparámetros, gráfico de codo/silhouette, errores por segmento y declaración de uso de IA.
+Ensayar con cronómetro. Si la carga del CSV tarda, recortar verbalmente las secciones 3 o 5 y nunca superar 10 minutos.
